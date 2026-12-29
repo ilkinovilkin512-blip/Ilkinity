@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILKINITY AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101018;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;background:#191927;
+ font-size:25px;font-weight:bold;
+ color:#b58aff;
+}
+main{padding:18px}
+#chat{
+ height:65vh;overflow:auto;
+ display:flex;flex-direction:column;gap:12px;
+}
+.msg{
+ padding:13px;border-radius:15px;
+ max-width:85%;line-height:1.5;
+}
+.bot{background:#252538;align-self:flex-start}
+.user{background:#7446c9;align-self:flex-end}
+footer{
+ position:fixed;bottom:15px;left:12px;right:12px;
+ display:flex;gap:8px;
+}
+input{
+ flex:1;min-width:0;padding:15px;
+ border-radius:14px;border:1px solid #444;
+ background:#252538;color:white;font-size:16px;
+}
+button{
+ border:0;border-radius:14px;
+ background:#925cff;color:white;
+ padding:14px;font-size:16px;
+}
+</style>
+</head>
+<body>
+<header>✦ ILKINITY AI</header>
+<main>
+<div id="chat">
+<div class="msg bot">
+Привет! Я ILKINITY AI 🤖<br>
+Чем могу помочь?
+</div>
+</div>
+</main>
+<footer>
+<input id="question" placeholder="Напиши сообщение...">
+<button onclick="send()">➤</button>
+</footer>
+<script>
+function send(){
+ let q=document.getElementById('question');
+ if(!q.value.trim())return;
+ let chat=document.getElementById('chat');
+ chat.innerHTML+=`<div class="msg user"></div>`;
+ chat.lastChild.textContent=q.value;
+ let answer=document.createElement('div');
+ answer.className='msg bot';
+ answer.textContent='Пока это демонстрационная версия. Подключение настоящего ИИ добавим следующим этапом!';
+ chat.appendChild(answer);
+ q.value='';
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
